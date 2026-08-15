@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raincity Sessions — Vancouver's Rain-Powered Radio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌧️</text></svg>">
+<!-- warm up the connections the player actually needs, before anything else fights for bandwidth -->
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="dns-prefetch" href="https://googlevideo.com">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body data-time="day" data-season="summer">
+
+  <!-- Real Vancouver photography, blended low behind the illustration -->
+  <div class="photo-wash" id="photoWash">
+    <img id="photoA" alt="" fetchpriority="low">
+    <img id="photoB" alt="" fetchpriority="low">
+  </div>
+  <div class="season-wash"></div>
+
+  <!-- ================= BACKGROUND SCENE ================= -->
+  <div class="scene">
+    <div class="aurora"></div>
+    <div class="sun-glow"></div>
+    <div class="stars" id="stars"></div>
+
+    <svg class="mountains" viewBox="0 0 1440 260" preserveAspectRatio="none" width="100%" height="260">
+      <path class="mtn-far" d="M0,180 L120,90 L230,160 L340,70 L460,150 L600,60 L740,140 L860,80 L1000,160 L1140,90 L1260,150 L1440,100 L1440,260 L0,260 Z"/>
+      <path class="mtn-near" d="M0,220 L150,140 L280,200 L420,120 L560,190 L700,130 L860,210 L1000,150 L1160,200 L1300,140 L1440,190 L1440,260 L0,260 Z"/>
+      <g class="snowcaps">
+        <polygon class="snowcap" points="100,102 120,78 140,102"/>
+        <polygon class="snowcap" points="320,82 340,58 360,82"/>
+        <polygon class="snowcap" points="580,72 600,48 620,72"/>
+        <polygon class="snowcap" points="840,92 860,68 880,92"/>
+        <polygon class="snowcap" points="1120,102 1140,78 1160,102"/>
+        <polygon class="snowcap" points="130,158 150,128 172,158"/>
+        <polygon class="snowcap" points="400,138 420,110 442,138"/>
+        <polygon class="snowcap" points="680,148 700,120 722,148"/>
+        <polygon class="snowcap" points="980,168 1000,140 1022,168"/>
+        <polygon class="snowcap" points="1278,158 1300,130 1322,158"/>
+      </g>
+      <g class="blossom-trees">
+        <circle cx="45" cy="228" r="13" fill="#f7b8d6"/><circle cx="60" cy="222" r="10" fill="#ffd0e6"/>
+        <circle cx="205" cy="238" r="11" fill="#f7b8d6"/><circle cx="218" cy="230" r="9" fill="#ffd0e6"/>
+        <circle cx="1330" cy="232" r="12" fill="#f7b8d6"/><circle cx="1345" cy="224" r="10" fill="#ffd0e6"/>
+      </g>
+    </svg>
+
+    <svg class="skyline" viewBox="0 0 1440 180" preserveAspectRatio="none" width="100%" height="180">
+      <!-- Lions Gate Bridge (left) -->
+      <g id="bridge">
+        <rect x="10" y="150" width="260" height="4" fill="#1a2536"/>
+        <path d="M40,150 Q140,60 240,150" stroke="#1a2536" stroke-width="4" fill="none"/>
+        <rect x="38" y="70" width="4" height="82" fill="#1a2536"/>
+        <rect x="238" y="70" width="4" height="82" fill="#1a2536"/>
+        <circle class="bridge-light" cx="40" cy="68" r="2.6" fill="#ffce7a"/>
+        <circle class="bridge-light" cx="80" cy="90" r="2.2" fill="#ffce7a"/>
+        <circle class="bridge-light" cx="120" cy="66" r="2.4" fill="#ffce7a"/>
+        <circle class="bridge-light" cx="160" cy="66" r="2.4" fill="#ffce7a"/>
+        <circle class="bridge-light" cx="200" cy="90" r="2.2" fill="#ffce7a"/>
+        <circle class="bridge-light" cx="240" cy="68" r="2.6" fill="#ffce7a"/>
+      </g>
+
+      <!-- city buildings -->
+      <g id="buildings" fill="#101a28"></g>
+
+      <!-- Harbour Centre tower -->
+      <g transform="translate(760,0)">
+        <rect x="0" y="60" width="10" height="120"/>
+        <ellipse class="dome" cx="5" cy="58" rx="26" ry="9"/>
+        <circle class="dome-glow" cx="5" cy="46" r="3" fill="#ff4fa3"/>
+      </g>
+
+      <!-- Science World dome -->
+      <g transform="translate(1180,120)">
+        <path class="dome" d="M-40,40 A40,40 0 0 1 40,40 Z" fill="#16233a"/>
+        <circle class="dome-glow" cx="-24" cy="20" r="1.6" fill="#38f2c5"/>
+        <circle class="dome-glow" cx="0" cy="6" r="1.6" fill="#38f2c5"/>
+        <circle class="dome-glow" cx="24" cy="20" r="1.6" fill="#38f2c5"/>
+      </g>
+    </svg>
+
+    <svg class="floatplane" viewBox="0 0 100 40" id="floatplane" title="shhh, tiny easter egg">
+      <ellipse cx="50" cy="30" rx="42" ry="4" fill="#1a2536" opacity=".5"/>
+      <path d="M6,20 L74,20 L84,15 L92,17 L84,20 L94,22 L84,24 L74,20" fill="#e8e8e8"/>
+      <path d="M40,20 L34,4 L40,4 L48,20" fill="#e8e8e8"/>
+      <path d="M30,20 L14,28 L18,29 L34,22" fill="#cfcfcf"/>
+    </svg>
+
+    <div class="water"></div>
+    <div class="precip" id="precip"></div>
+  </div>
+  <div class="window-glass"></div>
+
+  <!-- ================= UI ================= -->
+  <div class="wrap">
+    <header class="site">
+      <h1 class="brand">RAIN<span class="accent">CITY</span> SESSIONS</h1>
+      <p class="tagline">Mountains, ocean, and temperate rainforest — all in one skyline. Paste a YouTube playlist and drop the needle.</p>
+      <div class="neon-open" id="neonOpen">◉ ON AIR</div>
+    </header>
+
+    <!-- Hero: the real thing, not just the illustration — rotates through several views -->
+    <figure class="hero-photo" id="heroPhoto">
+      <img id="heroImgA" class="active" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Vancouver_at_Sunset_2005.jpg/1280px-Vancouver_at_Sunset_2005.jpg" alt="Vancouver skyline at sunset with the North Shore Mountains and ocean">
+      <img id="heroImgB" alt="">
+      <figcaption>
+        <span class="hero-line" id="heroLine">Where the Coast Mountains meet the Pacific</span>
+        <span class="hero-credit" id="heroCredit">Alan Bruce · CC BY 2.0, via Wikimedia Commons</span>
+      </figcaption>
+      <div class="hero-dots" id="heroDots"></div>
+    </figure>
+
+    <!-- Player card -->
+    <section class="card">
+      <div class="url-row">
+        <input id="ytUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+          placeholder="Paste a YouTube playlist or video link…">
+        <button class="btn btn-primary" id="loadBtn">Drop the Needle</button>
+      </div>
+      <p class="hint">Works with playlist links (<code>…/playlist?list=…</code>), a video link with <code>&amp;list=</code>, or a single video URL. Nothing is uploaded — it plays straight from YouTube in your browser.</p>
+      <div class="chips">
+        <span class="chip" data-example="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Test the player with a classic</span>
+      </div>
+      <p class="stall-hint" id="apiBlockedHint">
+        The YouTube player script hasn't loaded. This usually means an ad blocker or
+        privacy extension (uBlock, Brave Shields, Privacy Badger…) is blocking
+        <code>youtube.com</code>. Try allow-listing this page or switching browsers.
+      </p>
+
+      <div class="now-playing" id="nowPlaying">
+        <div class="np-label">NOW SPINNING</div>
+        <div class="marquee"><span id="trackTitle">—</span></div>
+        <p class="stall-hint" id="stallHint">
+          Still connecting — some videos block embedding outside YouTube.
+          <a id="fallbackLink" href="#" target="_blank" rel="noopener">Open it on YouTube instead ↗</a>
+        </p>
+
+        <div class="controls">
+          <button class="ctrl-btn" id="prevBtn" title="Previous">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button class="ctrl-btn play" id="playBtn" title="Play/Pause">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="nextBtn" title="Next">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="shuffleBtn" title="Shuffle">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3l4 4-4 4V8.5c-1.8 0-2.7.8-3.6 2.3l-1 1.6-1.6-2.5 .5-.8C12.5 7 14 6 17 6.5V3zm4 14l-4 4v-3.5c-3 .5-4.5-.5-5.7-2.6l-3.8-6C6.5 7 5.7 6.5 4 6.5V4.5c2.7 0 4 .8 5.3 3l3.8 6c.9 1.5 1.8 2.3 3.6 2.3V13l4 4z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="loopBtn" title="Loop playlist">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+          </button>
+        </div>
+
+        <div class="progress-row">
+          <span id="curTime">0:00</span>
+          <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+          <span id="durTime">0:00</span>
+        </div>
+        <div class="track-index" id="trackIndex"></div>
+      </div>
+    </section>
+
+    <!-- Ambience card -->
+    <section class="card ambience">
+      <div class="amb-group">
+        <span class="amb-label">🎚 volume</span>
+        <input type="range" id="volSlider" min="0" max="100" value="70">
+      </div>
+      <div class="amb-group">
+        <button class="ctrl-btn toggled" id="rainToggle" title="Toggle ambient rain sound" style="width:38px;height:38px;">🌧</button>
+        <input type="range" id="rainVol" min="0" max="100" value="25">
+      </div>
+      <div class="pickers-row">
+        <div>
+          <span class="picker-label">TIME</span>
+          <div class="timepicker" id="timepicker">
+            <button data-time="dawn">🌅 dawn</button>
+            <button data-time="day">☀️ day</button>
+            <button data-time="dusk">🌆 dusk</button>
+            <button data-time="night">🌃 night</button>
+          </div>
+        </div>
+        <div>
+          <span class="picker-label">SEASON</span>
+          <div class="seasonpicker" id="seasonpicker">
+            <button data-season="spring">🌸 spring</button>
+            <button data-season="summer">🌊 summer</button>
+            <button data-season="fall">🍁 fall</button>
+            <button data-season="winter">❄️ winter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Postcard gallery: a single horizontal row, drifting past on an endless loop -->
+    <section class="postcards">
+      <h2>Postcards from <span>Vancouver</span></h2>
+      <div class="postcard-viewport">
+        <div class="postcard-track" id="postcardTrack"></div>
+      </div>
+    </section>
+
+    <footer class="site">
+      Built for rainy Vancouver afternoons. Your playlist never leaves your browser. Click the steam clock →
+      <svg class="steam-clock" id="steamClock" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffce7a" stroke-width="1.4">
+        <circle cx="12" cy="14" r="7"/>
+        <path d="M12 14V10M12 14l3 2"/>
+        <g id="steamPuffs">
+          <circle class="steam" cx="9" cy="4" r="1.4"/>
+          <circle class="steam" cx="12" cy="2" r="1.6"/>
+          <circle class="steam" cx="15" cy="4" r="1.4"/>
+        </g>
+      </svg>
+      <span class="credits">Landmark photos via Wikimedia Commons, licensed CC BY / CC BY-SA — Alan&nbsp;Bruce, Flying&nbsp;Penguin, mmmmngai, Shaundd, Soheila&nbsp;H&nbsp;Jafari, Dietmar Rabich, Analise Zocher, Jay Huang, Janusz Sobolewski, Xicotencatl, Markus Säynevirta. Illustrated skyline &amp; all code original.</span>
+    </footer>
+  </div>
+
+  <div id="yt-player"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
