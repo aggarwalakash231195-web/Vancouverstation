@@ -12,6 +12,13 @@
 <link rel="preconnect" href="https://www.google.com">
 <link rel="dns-prefetch" href="https://googlevideo.com">
 <link rel="stylesheet" href="style.css?v=7">
+<script type="importmap">
+{
+  "imports": {
+    "@vercel/analytics": "./node_modules/@vercel/analytics/dist/index.mjs"
+  }
+}
+</script>
 </head>
 <body data-time="day" data-season="summer">
 
@@ -225,6 +232,7 @@
   <div id="yt-player"></div>
 
   <script src="https://www.youtube.com/iframe_api"></script>
+  <script type="module" src="analytics.js"></script>
   <script src="app.js?v=4"></script>
 </body>
 </html>

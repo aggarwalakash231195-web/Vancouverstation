@@ -1,0 +1,21 @@
+{
+  "name": "raincity-sessions",
+  "version": "1.0.0",
+  "description": "Vancouver's Rain-Powered Radio - A YouTube playlist player with ambient Vancouver atmosphere",
+  "main": "app.js",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "vancouver",
+    "radio",
+    "youtube",
+    "playlist"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
